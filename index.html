@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉCLAT COUTURE | Luxury Fashion Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --espresso: #2C1A0E;
+            --caramelo-lc: #B08A5C;
+            --caramelo-claro: #C9A87A;
+            --crema: #F5F0E8;
+            --arena: #D9C9A8;
+            --carbon: #1C1C1C;
+            --olivo: #6B7552;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Ocultar cursor nativo para el Dot */
+        }
+
+        body {
+            background-color: var(--crema);
+            color: var(--espresso);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* --- Custom Cursor (Dot de seguimiento) --- */
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--caramelo-lc);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+        #cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--caramelo-lc);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* --- Header & Luxury Clock --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle at center, #ffffff 0%, var(--crema) 100%);
+        }
+
+        .gold-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--caramelo-lc), transparent);
+            margin: 20px 0;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            animation: fadeInZoom 2s ease-out;
+        }
+
+        #luxury-clock {
+            width: 150px;
+            height: 150px;
+            border: 1px solid var(--arena);
+            border-radius: 50%;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        /* --- News Ticker --- */
+        .ticker-wrap {
+            width: 100%;
+            background: var(--espresso);
+            color: var(--crema);
+            padding: 10px 0;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- Dashboard Grid & Sections --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            border-bottom: 1px solid var(--caramelo-lc);
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 8rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border: 1px solid rgba(176, 138, 92, 0.1);
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            transform: scale(1.05); /* Efecto Zoom */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--caramelo-lc);
+        }
+
+        .card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.8rem;
+            color: var(--caramelo-lc);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Ripple Effect --- */
+        .ripple {
+            position: absolute;
+            background: rgba(201, 168, 122, 0.2);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        /* --- Animations --- */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        footer {
+            padding: 4rem;
+            text-align: center;
+            border-top: 1px solid var(--arena);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--caramelo-lc);
+        }
+
+        /* Efecto de Gradiente en Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            LA MODA PASA, SOLO EL ESTILO PERMANECE — COCO CHANEL • NUEVA COLECCIÓN DISPONIBLE • ÉCLAT COUTURE 2026 • ALTA COSTURA INTERACTIVA
+        </div>
+    </div>
+
+    <header>
+        <div id="luxury-clock">
+            <canvas id="canvas" width="150" height="150"></canvas>
+        </div>
+        <div class="gold-line"></div>
+        <h1>ÉCLAT COUTURE</h1>
+        <p style="letter-spacing: 5px; font-weight: 200;">CURADURÍA DIGITAL DE ALTA GAMA</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Casas Maestras <span>01</span></h2>
+        <div class="grid">
+            <a href="https://www.hermes.com" class="card reveal" target="_blank"><h3>Hermès</h3><p>L'esprit de la maison</p></a>
+            <a href="https://www.chanel.com" class="card reveal" target="_blank"><h3>Chanel</h3><p>Haute Couture & Luxury</p></a>
+            <a href="https://www.dior.com" class="card reveal" target="_blank"><h3>Dior</h3><p>The universe of Christian Dior</p></a>
+            <a href="https://www.louisvuitton.com" class="card reveal" target="_blank"><h3>Louis Vuitton</h3><p>The art of travel</p></a>
+            <a href="https://www.gucci.com" class="card reveal" target="_blank"><h3>Gucci</h3><p>Reinverting luxury</p></a>
+            <a href="https://www.prada.com" class="card reveal" target="_blank"><h3>Prada</h3><p>Thinking fashion</p></a>
+            <a href="https://www.ysl.com" class="card reveal" target="_blank"><h3>Saint Laurent</h3><p>Parisian Elegance</p></a>
+            <a href="https://www.balenciaga.com" class="card reveal" target="_blank"><h3>Balenciaga</h3><p>The master of shape</p></a>
+        </div>
+
+        <h2 class="section-title" style="border-color: var(--olivo);">Editorial de Élite <span>02</span></h2>
+        <div class="grid">
+            <a href="https://www.vogue.com" class="card reveal" target="_blank"><h3>Vogue</h3><p>The fashion bible</p></a>
+            <a href="https://www.businessoffashion.com" class="card reveal" target="_blank"><h3>BoF</h3><p>The industry intelligence</p></a>
+            <a href="https://www.harpersbazaar.com" class="card reveal" target="_blank"><h3>Harper's Bazaar</h3><p>First in fashion</p></a>
+            <a href="https://www.wmagazine.com" class="card reveal" target="_blank"><h3>W Magazine</h3><p>Art & Fashion</p></a>
+            <a href="https://www.hypebeast.com" class="card reveal" target="_blank"><h3>Hypebeast</h3><p>Contemporary culture</p></a>
+            <a href="https://www.highsnobiety.com" class="card reveal" target="_blank"><h3>Highsnobiety</h3><p>The new luxury</p></a>
+            <a href="https://www.anothermag.com" class="card reveal" target="_blank"><h3>AnOther</h3><p>Fashion and culture</p></a>
+            <a href="https://www.showstudio.com" class="card reveal" target="_blank"><h3>SHOWstudio</h3><p>The home of fashion film</p></a>
+        </div>
+
+        <h2 class="section-title">Archivo & Vanguardia <span>03</span></h2>
+        <div class="grid">
+            <a href="https://www.net-a-porter.com" class="card reveal" target="_blank"><h3>Net-A-Porter</h3><p>The world's premier luxury</p></a>
+            <a href="https://www.farfetch.com" class="card reveal" target="_blank"><h3>Farfetch</h3><p>Shop the world</p></a>
+            <a href="https://www.ssense.com" class="card reveal" target="_blank"><h3>SSENSE</h3><p>Curated fashion</p></a>
+            <a href="https://www.grailed.com" class="card reveal" target="_blank"><h3>Grailed</h3><p>The menswear marketplace</p></a>
+            <a href="https://www.vogue.com/vogue-runway" class="card reveal" target="_blank"><h3>Vogue Runway</h3><p>Every show, every look</p></a>
+            <a href="https://www.fashionista.com" class="card reveal" target="_blank"><h3>Fashionista</h3><p>Personalities & news</p></a>
+            <a href="https://www.thecut.com" class="card reveal" target="_blank"><h3>The Cut</h3><p>Style & self</p></a>
+            <a href="https://www.lofficiel.com" class="card reveal" target="_blank"><h3>L'Officiel</h3><p>Global fashion voice</p></a>
+            <a href="https://www.papermag.com" class="card reveal" target="_blank"><h3>Paper</h3><p>Pop culture archive</p></a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="gold-line" style="margin: 0 auto 20px auto;"></div>
+        ÉCLAT COUTURE BY ROUXXER 2026 — ALL RIGHTS RESERVED
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            
+            outline.animate({
+                left: `${e.clientX - 20}px`,
+                top: `${e.clientY - 20}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Reveal Animation on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(r => {
+                var windowHeight = window.innerHeight;
+                var elementTop = r.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    r.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", reveal);
+
+        // Ripple Effect
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                let x = e.clientX - e.target.offsetLeft;
+                let y = e.clientY - e.target.offsetTop;
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Luxury Canvas Clock
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        let radius = canvas.height / 2;
+        ctx.translate(radius, radius);
+        radius = radius * 0.90;
+        setInterval(drawClock, 1000);
+
+        function drawClock() {
+          ctx.clearRect(-canvas.width/2, -canvas.height/2, canvas.width, canvas.height);
+          drawFace(ctx, radius);
+          drawNumbers(ctx, radius);
+          drawTime(ctx, radius);
+        }
+
+        function drawFace(ctx, radius) {
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+          ctx.strokeStyle = '#B08A5C';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        function drawNumbers(ctx, radius) {
+          ctx.font = "10px Montserrat";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#2C1A0E";
+          for(let num = 1; num < 13; num++){
+            let ang = num * Math.PI / 6;
+            ctx.rotate(ang);
+            ctx.translate(0, -radius * 0.85);
+            ctx.rotate(-ang);
+            if(num % 3 === 0) ctx.fillText(num.toString(), 0, 0);
+            ctx.rotate(ang);
+            ctx.translate(0, radius * 0.85);
+            ctx.rotate(-ang);
+          }
+        }
+
+        function drawTime(ctx, radius){
+          const now = new Date();
+          let hour = now.getHours();
+          let minute = now.getMinutes();
+          let second = now.getSeconds();
+          hour = hour%12;
+          hour = (hour*Math.PI/6)+(minute*Math.PI/(6*60))+(second*Math.PI/(360*60));
+          drawHand(ctx, hour, radius*0.5, 2);
+          minute = (minute*Math.PI/30)+(second*Math.PI/(30*60));
+          drawHand(ctx, minute, radius*0.8, 1);
+          second = (second*Math.PI/30);
+          ctx.strokeStyle = '#C9A87A';
+          drawHand(ctx, second, radius*0.9, 0.5);
+        }
+
+        function drawHand(ctx, pos, length, width) {
+          ctx.beginPath();
+          ctx.lineWidth = width;
+          ctx.lineCap = "round";
+          ctx.moveTo(0,0);
+          ctx.rotate(pos);
+          ctx.lineTo(0, -length);
+          ctx.stroke();
+          ctx.rotate(-pos);
+        }
+    </script>
+</body>
+</html>
